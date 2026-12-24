@@ -14,7 +14,7 @@ h2{margin:0 0 10px;font:700 21px Georgia,serif}
 .f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F8D3E4}
 small{color:#A65379;display:block}
 .big{font:700 40px Georgia,serif;color:#C2185B}
- 
+
 /* Estilo vidrio */
 header{background:none;color:#8F174B;text-align:left;max-width:940px;margin:auto;font-size:24px}
 nav{top:8px;max-width:fit-content;margin:0 auto;border-radius:40px;background:rgba(255,255,255,.7);border:1.5px solid #fff;box-shadow:0 10px 30px #c2185b30;scrollbar-width:none;max-width:calc(100% - 16px)}
@@ -30,7 +30,7 @@ main{max-width:940px}
 .bars{display:flex;gap:8px;height:170px;align-items:flex-end;text-align:center;font-size:11px}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .bars i{display:block;border-radius:12px 12px 4px 4px;background:linear-gradient(#EC4899,#C2185B);min-height:4px}
- 
+
 /* Diseño tipo centro de control */
 body{background:linear-gradient(160deg,#8d6a78,#d49aa8 50%,#a96678) fixed;color:#fff}
 header{display:none}
@@ -59,7 +59,7 @@ button{color:#702044}.ok,nav button{color:#fff}
  .dos{grid-template-columns:2fr 1fr}.tiles{grid-template-columns:repeat(4,1fr)}
  nav{left:12px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;overflow:visible}
  main{padding:20px 20px 20px 96px}}
- 
+
 /* Animaciones */
 .ani .c,.ani .tile,.ani .top{animation:entra .5s cubic-bezier(.2,.9,.3,1.2) both}
 .ani .tiles>:nth-child(2){animation-delay:.08s}.ani .tiles>:nth-child(3){animation-delay:.16s}.ani .tiles>:nth-child(4){animation-delay:.24s}
@@ -95,10 +95,10 @@ const suma=(t,met)=>D.m.filter(m=>m.dia===hoy()&&(!t||m.tipo===t)&&(!met||m.met=
 function caja(){ const calc=met=>D.m.filter(m=>m.dia===hoy()&&m.met===met).reduce((a,m)=>a+(m.tipo==='Vendí'?1:-1)*m.total*(met==='Efectivo Bs'?m.tasa:1),0);
   return {usd:D.fondo+calc('Efectivo $'), bs:D.fondoBs+calc('Efectivo Bs')} }
 const lista=()=>D.m.slice(-15).reverse().map(m=>`<div class="f"><div>${m.tipo}: ${esc(m.que)}<small>${m.dia} · ${m.met}</small></div><b>${usd(m.total)}</b><button onclick="anular(${m.id})">Anular</button></div>`).join('')||'Aún no hay movimientos.';
- 
+
 function grafica(){ const d=[...Array(7)].map((_,i)=>{const f=new Date(); f.setDate(f.getDate()-6+i); const k=f.toLocaleDateString('en-CA'); return {e:f.toLocaleDateString('es',{weekday:'short'}), v:D.m.filter(m=>m.dia===k&&m.tipo==='Vendí').reduce((a,m)=>a+m.total,0)}});
   const mx=Math.max(1,...d.map(x=>x.v)); return `<div class="bars">${d.map(x=>`<div>${x.v?usd(x.v):''}<i style="height:${x.v/mx*75}%"></i>${x.e}</div>`).join('')}</div>` }
- 
+
 let dia=hoy(), mudo=false, AC, visto='';
 try{mudo=localStorage.getItem('ab_mudo')==='1'}catch(e){}
 function sonar(notas,paso=.08){ if(mudo) return; try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); AC.resume();
@@ -108,9 +108,9 @@ function fiesta(){ for(let i=0;i<18;i++){const c=document.createElement('span');
 $('son').textContent=mudo?'🔕':'🔔';
 $('son').onclick=()=>{mudo=!mudo; $('son').textContent=mudo?'🔕':'🔔'; try{localStorage.setItem('ab_mudo',mudo?'1':'0')}catch(e){} sonar([880,1320])};
 document.addEventListener('click',e=>{ if(e.target.closest('button')&&e.target.closest('button').id!=='son') sonar([700],0) });
- 
+
 const semana=()=>[...Array(7)].map((_,i)=>{const f=new Date(); f.setDate(f.getDate()-6+i); return {k:f.toLocaleDateString('en-CA'), e:f.toLocaleDateString('es',{weekday:'narrow'}), n:f.getDate()}});
- 
+
 const V={
 Inicio:()=>{const h=new Date().getHours(), del_=D.m.filter(m=>m.dia===dia), v=del_.filter(m=>m.tipo==='Vendí'), tv=v.reduce((a,m)=>a+m.total,0), bajos=D.p.filter(x=>x.stock<=1);
 return `<div class="top"><h1>${h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'}, Alejandra</h1></div>
@@ -164,4 +164,3 @@ function copia(){ const a=document.createElement('a'); a.href=URL.createObjectUR
 async function recuperar(f){ try{const x=JSON.parse(await f.text()); if(!Array.isArray(x.p)||!Array.isArray(x.m)) throw 0; if(!confirm('Esto reemplaza los datos actuales. ¿Seguir?')) return; D=x; roto=false; guardar(); ver()}catch(e){fallo('Ese archivo no es una copia válida.')} }
 ver();
 </script></body></html>
- 
